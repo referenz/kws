@@ -1,29 +1,26 @@
-<svelte:options runes={true} />
-
 <script lang="ts">
-  import { Temporal } from "@js-temporal/polyfill";
-  import Month from "./components/Month.svelte";
-  import { onMount } from "svelte";
+import { onMount } from "svelte";
+import Month from "./components/Month.svelte";
 
-  const now = Temporal.Now.plainDateISO();
+const now = Temporal.Now.plainDateISO();
 
-  const min = -12;
-  const max = 12;
+const min = -12;
+const max = 12;
 
-  const dates: Temporal.PlainDate[] = [];
-  for (let i = min; i <= max; i++) {
-    const currDate = now.add({ months: i });
-    dates.push(currDate);
-  }
+const dates: Temporal.PlainDate[] = [];
+for (let i = min; i <= max; i++) {
+	const currDate = now.add({ months: i });
+	dates.push(currDate);
+}
 
-  function scrollToToday() {
-    const today = document.querySelector(".currentDay");
-    today?.scrollIntoView({ block: "center", behavior: "smooth" });
-  }
+function scrollToToday() {
+	const today = document.querySelector(".currentDay");
+	today?.scrollIntoView({ block: "center", behavior: "smooth" });
+}
 
-  onMount(() => {
-    scrollToToday();
-  });
+onMount(() => {
+	scrollToToday();
+});
 </script>
 
 <h1>Kalenderwochen-Anzeige (KWs)</h1>
@@ -88,7 +85,7 @@
     }
   }
 
-  @media (max-width: 768px) {
+  @media (max-width: 767px) {
     main {
       margin: 0 0.5em;
     }

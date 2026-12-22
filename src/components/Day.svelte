@@ -1,17 +1,18 @@
 <script lang="ts">
-  import { Temporal } from "@js-temporal/polyfill";
 
-  interface Props {
-    date: Temporal.PlainDate;
-    isCurrentWeek: boolean;
-  }
+interface Props {
+	date: Temporal.PlainDate;
+	isCurrentWeek: boolean;
+}
 
-  const { date, isCurrentWeek }: Props = $props();
+const { date, isCurrentWeek }: Props = $props();
 
-  const currentDay = isCurrentWeek && date.day === Temporal.Now.plainDateISO().day;
+const currentDay =
+	// svelte-ignore state_referenced_locally
+	isCurrentWeek && (date.day === Temporal.Now.plainDateISO().day);
 </script>
 
-<td class:currentDay>
+<td class={{ currentDay }}>
   {date.toLocaleString("de-DE", { day: "numeric" })}
 </td>
 
