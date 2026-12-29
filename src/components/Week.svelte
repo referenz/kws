@@ -8,33 +8,32 @@ interface Props {
 
 const { first, last }: Props = $props();
 
-const weekDays = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"] as const;
-
-const checkbox: Map<number, undefined | Temporal.PlainDate> = new Map(
-	weekDays.map((_, i) => [i + 1, undefined]),
-);
-
-// svelte-ignore state_referenced_locally
-let current = first;
-// svelte-ignore state_referenced_locally
-while (!current.subtract({ days: 1 }).equals(last)) {
-	checkbox.set(current.dayOfWeek, current);
-	current = current.add({ days: 1 });
-}
+// Ein Eintrag je Wochentag (Mo–So); undefined, wenn der Tag nicht zum Monat gehört
+const days = $derived.by(() => {
+	const result: (Temporal.PlainDate | undefined)[] = Array(7).fill(undefined);
+	let current = first;
+	while (Temporal.PlainDate.compare(current, last) <= 0) {
+		result[current.dayOfWeek - 1] = current;
+		current = current.add({ days: 1 });
+	}
+	return result;
+});
 
 const today = Temporal.Now.plainDateISO();
-const isCurrentWeek =
-	// svelte-ignore state_referenced_locally
-	today.weekOfYear === first.weekOfYear && today.year === current.year;
+// yearOfWeek ist das ISO-Wochenjahr und stimmt daher auch am Jahreswechsel
+const isCurrentWeek = $derived(
+	today.weekOfYear === first.weekOfYear &&
+		today.yearOfWeek === first.yearOfWeek,
+);
 </script>
 
 <tr class={{ isCurrentWeek }}>
   <th>{first.weekOfYear}</th>
-  {#each checkbox as [_, date]}
+  {#each days as date}
     {#if !date}
       <td class="empty-date"></td>
     {:else}
-      <Day {date} {isCurrentWeek} />
+      <Day {date} />
     {/if}
   {/each}
 </tr>

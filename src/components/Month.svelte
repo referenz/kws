@@ -41,21 +41,27 @@ function getPreviousMonday(dateString: Temporal.PlainDate): Temporal.PlainDate {
 	return previousMonday;
 }
 
-const weeks: [Temporal.PlainDate, Temporal.PlainDate][] = [];
-weeks.push([getFirstOfMonth(), getNextSunday(getFirstOfMonth())]);
+const weeks = $derived.by(() => {
+	const firstOfMonth = getFirstOfMonth();
+	const lastOfMonth = getLastOfMonth();
+	const result: [Temporal.PlainDate, Temporal.PlainDate][] = [
+		[firstOfMonth, getNextSunday(firstOfMonth)],
+	];
 
-let current = getFirstOfMonth();
-do {
-	current = current.add({ weeks: 1 });
-	weeks.push([getPreviousMonday(current), getNextSunday(current)]);
-} while (
+	let current = firstOfMonth;
+	do {
+		current = current.add({ weeks: 1 });
+		result.push([getPreviousMonday(current), getNextSunday(current)]);
+	} while (
 		Temporal.PlainDate.compare(
 			getNextSunday(current).add({ weeks: 1 }),
-			getLastOfMonth(),
+			lastOfMonth,
 		) < 0
-);
+	);
 
-weeks.push([getPreviousMonday(getLastOfMonth()), getLastOfMonth()]);
+	result.push([getPreviousMonday(lastOfMonth), lastOfMonth]);
+	return result;
+});
 </script>
 
 <table>

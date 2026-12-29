@@ -2,14 +2,11 @@
 
 interface Props {
 	date: Temporal.PlainDate;
-	isCurrentWeek: boolean;
 }
 
-const { date, isCurrentWeek }: Props = $props();
+const { date }: Props = $props();
 
-const currentDay =
-	// svelte-ignore state_referenced_locally
-	isCurrentWeek && (date.day === Temporal.Now.plainDateISO().day);
+const currentDay = $derived(date.equals(Temporal.Now.plainDateISO()));
 </script>
 
 <td class={{ currentDay }}>
