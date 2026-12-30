@@ -18,6 +18,8 @@ const currentDay = $derived(date.equals(Temporal.Now.plainDateISO()));
     text-align: right;
   }
   td.currentDay {
-    color: red;
+    background-color: var(--accent);
+    color: var(--on-accent);
+    font-weight: bold;
   }
 </style>

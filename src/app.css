@@ -1,3 +1,15 @@
+:root {
+	color-scheme: light dark;
+	--bg: light-dark(#ffffff, #111827);
+	--text: light-dark(#1f2937, #e5e7eb);
+	--surface: light-dark(#f3f4f6, #1f2937);
+	--border: light-dark(#d1d5db, #374151);
+	--accent: light-dark(#166534, #86efac);
+	--accent-hover: light-dark(#14532d, #bbf7d0);
+	--accent-soft: light-dark(#dcfce7, #14532d);
+	--on-accent: light-dark(#ffffff, #052e16);
+}
+
 * {
 	box-sizing: border-box;
 }
@@ -29,7 +41,16 @@ table {
 	/* 2 */
 }
 
-/* Alles hierüber von modern-modernize.css übernommen */
+/* Alles hierüber (außer den Farbvariablen) von modern-modernize.css übernommen */
+
+body {
+	background-color: var(--bg);
+	color: var(--text);
+}
+
+a {
+	color: var(--accent);
+}
 
 table {
 	border-collapse: collapse;
@@ -44,20 +65,16 @@ th,
 td {
 	padding: 8px 16px;
 	text-align: left;
-	border-bottom: 1px solid #ccc;
+	border-bottom: 1px solid var(--border);
 }
 
 th {
-	background-color: #f2f2f2;
+	background-color: var(--surface);
 	font-weight: bold;
 }
 
-tr:nth-child(even) {
-	background-color: #f9f9f9;
-}
-
 tr:hover {
-	background-color: #ebebeb;
+	background-color: var(--surface);
 }
 
 tbody tr:hover th {

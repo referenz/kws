@@ -39,7 +39,12 @@ const isCurrentWeek = $derived(
 </tr>
 
 <style>
-  tr.isCurrentWeek {
-    background-color: yellow;
+  tr.isCurrentWeek,
+  tr.isCurrentWeek th {
+    background-color: var(--accent-soft);
+  }
+
+  tr.isCurrentWeek th {
+    color: var(--accent);
   }
 </style>

@@ -49,20 +49,18 @@ onMount(() => {
   }
 
   button {
-    background-color: rgb(144, 238, 144);
+    background-color: var(--accent);
+    color: var(--on-accent);
     padding: 0.5em 1em;
 
-    border: 1px solid black;
+    border: none;
     border-radius: 15px;
+    transition: background-color 0.2s;
   }
 
-  button:hover {
-    background-color: rgb(0, 255, 0);
-    transition: background-color 0.3s;
-  }
-
+  button:hover,
   button:active {
-    background-color: red;
+    background-color: var(--accent-hover);
   }
 
   @media (min-width: 768px) {
@@ -95,10 +93,6 @@ onMount(() => {
       bottom: 1.5em;
       left: 50%;
       transform: translateX(-50%);
-    }
-
-    button {
-      background-color: rgba(144 238 144 / 0.67);
     }
   }
 </style>
