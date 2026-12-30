@@ -22,7 +22,7 @@ function getLastOfMonth(): Temporal.PlainDate {
 
 function getMonthName(): string {
 	const date = getFirstOfMonth();
-	return date.toLocaleString("default", { month: "long" });
+	return date.toLocaleString("de-DE", { month: "long" });
 }
 
 function getNextSunday(dateString: Temporal.PlainDate) {
@@ -64,25 +64,38 @@ const weeks = $derived.by(() => {
 });
 </script>
 
-<table>
-  <caption>{getMonthName()} {year}</caption>
-  <thead>
-    <tr>
-      <th>KW</th>
-      {#each weekDays as weekDay}
-        <th>{weekDay}</th>
+<section>
+  <table>
+    <caption>{getMonthName()} {year}</caption>
+    <thead>
+      <tr>
+        <th>KW</th>
+        {#each weekDays as weekDay, i}
+          <th class={{ weekend: i >= 5 }}>{weekDay}</th>
+        {/each}
+      </tr>
+    </thead>
+    <tbody>
+      {#each weeks as [first, last]}
+        <Week {first} {last} />
       {/each}
-    </tr>
-  </thead>
-  <tbody>
-    {#each weeks as [first, last]}
-      <Week {first} {last} />
-    {/each}
-  </tbody>
-</table>
+    </tbody>
+  </table>
+</section>
 
 <style>
+  section {
+    padding: 1rem;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+  }
+
   table {
-    margin: 2em auto;
+    width: 100%;
+    table-layout: fixed;
+  }
+
+  th.weekend {
+    color: var(--muted);
   }
 </style>

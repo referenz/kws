@@ -39,6 +39,11 @@ const isCurrentWeek = $derived(
 </tr>
 
 <style>
+  /* Blasse Wochenendtage wären auf dem grünen Hintergrund schlecht lesbar */
+  tr.isCurrentWeek {
+    --muted: var(--text);
+  }
+
   tr.isCurrentWeek,
   tr.isCurrentWeek th {
     background-color: var(--accent-soft);

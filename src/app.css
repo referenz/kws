@@ -2,6 +2,7 @@
 	color-scheme: light dark;
 	--bg: light-dark(#ffffff, #111827);
 	--text: light-dark(#1f2937, #e5e7eb);
+	--muted: light-dark(#596273, #9ca3af);
 	--surface: light-dark(#f3f4f6, #1f2937);
 	--border: light-dark(#d1d5db, #374151);
 	--accent: light-dark(#166534, #86efac);
@@ -52,28 +53,39 @@ a {
 	color: var(--accent);
 }
 
+:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 2px;
+}
+
 table {
-	border-collapse: collapse;
+	border-collapse: separate;
+	border-spacing: 0;
+	font-variant-numeric: tabular-nums;
 }
 
 caption {
 	padding-bottom: 0.5em;
+	font-size: 1.25rem;
+	text-align: left;
 	font-weight: bold;
 }
 
 th,
 td {
-	padding: 8px 16px;
-	text-align: left;
-	border-bottom: 1px solid var(--border);
+	padding: 8px 4px;
+	text-align: center;
 }
 
 th {
-	background-color: var(--surface);
 	font-weight: bold;
 }
 
-tr:hover {
+tbody th {
+	background-color: var(--surface);
+}
+
+tbody tr:hover {
 	background-color: var(--surface);
 }
 

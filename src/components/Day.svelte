@@ -7,19 +7,22 @@ interface Props {
 const { date }: Props = $props();
 
 const currentDay = $derived(date.equals(Temporal.Now.plainDateISO()));
+const weekend = $derived(date.dayOfWeek >= 6);
 </script>
 
-<td class={{ currentDay }}>
+<td class={{ currentDay, weekend }}>
   {date.toLocaleString("de-DE", { day: "numeric" })}
 </td>
 
 <style>
-  td {
-    text-align: right;
+  td.weekend {
+    color: var(--muted);
   }
+
   td.currentDay {
     background-color: var(--accent);
     color: var(--on-accent);
     font-weight: bold;
+    border-radius: 6px;
   }
 </style>

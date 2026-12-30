@@ -13,48 +13,82 @@ for (let i = min; i <= max; i++) {
 	dates.push(currDate);
 }
 
-function scrollToToday() {
+const todayLong = now.toLocaleString("de-DE", {
+	weekday: "long",
+	day: "numeric",
+	month: "long",
+	year: "numeric",
+});
+
+function scrollToToday(behavior: ScrollBehavior) {
 	const today = document.querySelector(".currentDay");
-	today?.scrollIntoView({ block: "center", behavior: "smooth" });
+	today?.scrollIntoView({ block: "center", behavior });
+}
+
+function handleTodayClick() {
+	const reduceMotion = window.matchMedia(
+		"(prefers-reduced-motion: reduce)",
+	).matches;
+	scrollToToday(reduceMotion ? "instant" : "smooth");
 }
 
 onMount(() => {
-	scrollToToday();
+	scrollToToday("instant");
 });
 </script>
 
-<h1>Kalenderwochen-Anzeige (KWs)</h1>
+<header>
+  <div>
+    <h1>KW {now.weekOfYear}</h1>
+    <p>{todayLong}</p>
+  </div>
+  <button type="button" onclick={handleTodayClick}>Heute</button>
+</header>
 
-<div>
-  <nav>
-    <button type="button" onclick={scrollToToday}>Zum heutigen Datum</button>
-  </nav>
-
-  <main>
-    {#each dates as date}
-      <Month year={date.year} month={date.month} />
-    {/each}
-  </main>
-</div>
+<main>
+  {#each dates as date}
+    <Month year={date.year} month={date.month} />
+  {/each}
+</main>
 
 <footer><a href="https://github.com/referenz/kws">Quellcode auf GitHub</a></footer>
 
 <style>
-  h1 {
-    text-align: center;
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+
+    padding: 0.75rem max(1rem, calc((100% - 80rem) / 2));
+    background-color: var(--bg);
+    border-bottom: 1px solid var(--border);
   }
 
-  nav {
-    text-align: center;
+  h1 {
+    margin: 0;
+    font-size: 2.25rem;
+    color: var(--accent);
+  }
+
+  p {
+    margin: 0.25rem 0 0;
+    color: var(--muted);
   }
 
   button {
     background-color: var(--accent);
     color: var(--on-accent);
+    font: inherit;
     padding: 0.5em 1em;
 
     border: none;
     border-radius: 15px;
+    cursor: pointer;
     transition: background-color 0.2s;
   }
 
@@ -63,36 +97,19 @@ onMount(() => {
     background-color: var(--accent-hover);
   }
 
-  @media (min-width: 768px) {
-    div {
-      display: grid;
-      grid-template-columns: 1fr 2fr 1fr;
-    }
+  main {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+    gap: 1.5rem;
 
-    main {
-      grid-column: 2;
-      overflow: scroll;
-    }
-
-    nav {
-      grid-column: 1;
-      max-height: 100vh;
-
-      position: sticky;
-      top: 1em;
-    }
+    max-width: 82rem;
+    margin: 0 auto;
+    padding: 1.5rem 1rem;
   }
 
-  @media (max-width: 767px) {
-    main {
-      margin: 0 0.5em;
-    }
-
-    nav {
-      position: fixed;
-      bottom: 1.5em;
-      left: 50%;
-      transform: translateX(-50%);
-    }
+  footer {
+    padding: 1rem 1rem 2rem;
+    text-align: center;
+    font-size: 0.875rem;
   }
 </style>
