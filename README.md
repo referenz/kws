@@ -9,7 +9,7 @@ Kleine Web-App, die auf einen Blick zeigt, welche Kalenderwoche gerade ist: ein 
 
 Gebaut mit [Svelte 5](https://svelte.dev), TypeScript und [Vite](https://vite.dev).
 
-**Browser:** Die App nutzt die [Temporal-API](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Temporal) ohne Polyfill und funktioniert daher nur in Browsern, die sie nativ unterstützen.
+**Browser:** Die Kalenderansicht setzt native Unterstützung für die [Temporal-API](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Temporal) voraus. Browser ohne diese Unterstützung zeigen einen Hinweis an.
 
 ## Entwicklung
 

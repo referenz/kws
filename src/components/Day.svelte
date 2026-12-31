@@ -10,7 +10,7 @@ const currentDay = $derived(date.equals(Temporal.Now.plainDateISO()));
 const weekend = $derived(date.dayOfWeek >= 6);
 </script>
 
-<td class={{ currentDay, weekend }}>
+<td class={{ currentDay, weekend }} aria-current={currentDay ? "date" : undefined}>
   {date.toLocaleString("de-DE", { day: "numeric" })}
 </td>
 

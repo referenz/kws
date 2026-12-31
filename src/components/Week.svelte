@@ -28,7 +28,7 @@ const isCurrentWeek = $derived(
 </script>
 
 <tr class={{ isCurrentWeek }}>
-  <th>{first.weekOfYear}</th>
+  <th scope="row">{first.weekOfYear}</th>
   {#each days as date}
     {#if !date}
       <td class="empty-date"></td>

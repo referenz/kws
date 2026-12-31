@@ -69,9 +69,9 @@ const weeks = $derived.by(() => {
     <caption>{getMonthName()} {year}</caption>
     <thead>
       <tr>
-        <th>KW</th>
+        <th scope="col">KW</th>
         {#each weekDays as weekDay, i}
-          <th class={{ weekend: i >= 5 }}>{weekDay}</th>
+          <th scope="col" class={{ weekend: i >= 5 }}>{weekDay}</th>
         {/each}
       </tr>
     </thead>
